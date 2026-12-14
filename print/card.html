@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PlugOff — booth card</title>
+<style>
+  @page { size: A5; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 595px;
+    height: 842px;
+    background: #FBF8F2;
+    color: #16302B;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    padding: 54px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* soft corner wash */
+  body::before {
+    content: "";
+    position: absolute;
+    top: -140px; right: -140px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,122,99,0.10), rgba(29,122,99,0) 70%);
+  }
+  body::after {
+    content: "";
+    position: absolute;
+    bottom: -120px; left: -120px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,100,60,0.10), rgba(232,100,60,0) 70%);
+  }
+  .eyebrow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1D7A63;
+    margin: 0 0 22px;
+  }
+  .eyebrow .mark {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    background: #16302B;
+    color: #BFE8D4;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  h1 {
+    position: relative;
+    margin: 0 0 14px;
+    font-size: 62px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  h1 .accent { color: #1D7A63; }
+  h1 .dot { color: #E8643C; }
+  .sub {
+    position: relative;
+    margin: 0 0 26px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #3C5A52;
+    max-width: 40ch;
+  }
+  .sub strong { color: #16302B; font-weight: 700; }
+  .qr-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+  }
+  .qr-tile {
+    background: #FFFFFF;
+    border: 1px solid rgba(22,48,43,0.14);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 18px 38px -22px rgba(22,48,43,0.5);
+  }
+  .qr-tile img { display: block; width: 300px; height: 300px; }
+  .url {
+    font-family: "DM Mono", ui-monospace, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #1D7A63;
+    background: rgba(29,122,99,0.08);
+    border: 1px dashed rgba(29,122,99,0.45);
+    border-radius: 999px;
+    padding: 9px 18px;
+  }
+  .cta {
+    position: relative;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 1px solid rgba(22,48,43,0.12);
+    padding-top: 18px;
+  }
+  .prize {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8A2E14;
+    background: rgba(232,100,60,0.12);
+    border: 1px solid rgba(232,100,60,0.35);
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .prize .star { color: #E8643C; }
+  .foot {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6B847C;
+    text-align: right;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <p class="eyebrow"><span class="mark">⌁</span> PlugOff · Campus E-Waste Drive</p>
+  <h1>Dead<br />cables?<br /><span class="accent">Play.</span><span class="dot"> Win.</span></h1>
+  <p class="sub">
+    Scan, answer <strong>5 quick questions</strong> on e-waste.
+    Get <strong>4 or more right</strong> and collect a prize at the booth.
+  </p>
+
+  <div class="qr-block">
+    <div class="qr-tile">
+      <img src="qr.png" alt="QR code to the PlugOff e-waste quiz" />
+    </div>
+    <span class="url">plugoff-quiz.vercel.app</span>
+  </div>
+
+  <div class="cta">
+    <span class="prize"><span class="star">★</span> Prize at the booth</span>
+    <span class="foot">Drop your e-waste here<br />SDG 12 · Responsible consumption</span>
+  </div>
+</body>
+</html>
