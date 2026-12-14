@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PlugOff — E-Waste Awareness Quiz</title>
+<meta name="description" content="A 2-minute e-waste awareness quiz by FS KTM E-Waste Day. Five random questions, instant answers, and a prize for recycling heroes." />
+<meta name="theme-color" content="#07130F" />
+<meta property="og:title" content="PlugOff — E-Waste Awareness Quiz" />
+<meta property="og:description" content="5 questions. 2 minutes. Answer 4 or more and win a prize at the PlugOff booth." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="PlugOff home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v6"/>
+      </svg>
+    </span>
+    <span class="brand-text">Plug<span class="brand-accent">Off</span></span>
+  </a>
+  <p class="topbar-note">FS KTM E-Waste Day</p>
+</header>
+
+<main id="app">
+
+  <!-- ─────────── INTRO ─────────── -->
+  <section class="screen screen--intro is-active" id="screen-intro">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Insert knowledge to continue</p>
+    <h1 class="display">
+      Every dead cable<br />
+      is <span class="hl">still toxic</span>.
+    </h1>
+    <p class="lede">
+      Malaysia throws away mountains of small e-waste every year — dead chargers,
+      snapped keyboards, swollen power banks — and most of it lands in the wrong bin.
+      Take the quiz, learn the three things that actually matter, and see if you can
+      walk away with a prize.
+    </p>
+
+    <div class="intro-grid">
+      <div class="fact-strip">
+        <div class="fact">
+          <span class="fact-num">5</span>
+          <span class="fact-label">random questions</span>
+        </div>
+        <div class="fact">
+          <span class="fact-num">~2<small>min</small></span>
+          <span class="fact-label">to finish</span>
+        </div>
+        <div class="fact">
+          <span class="fact-num">4<small>/5</small></span>
+          <span class="fact-label">to win a prize</span>
+        </div>
+      </div>
+      <button class="btn btn--primary btn--lg" id="btn-start" type="button">
+        <span>Start the quiz</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <p class="fineprint">No sign-up, no data collected. Questions are drawn fresh each round.</p>
+  </section>
+
+  <!-- ─────────── QUIZ ─────────── -->
+  <section class="screen screen--quiz" id="screen-quiz" aria-labelledby="q-text">
+    <div class="quiz-head">
+      <div class="progress-meta">
+        <span id="q-counter">Question 1 of 5</span>
+        <span class="score-chip" id="score-chip" aria-label="Current correct answers">0 correct</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <article class="qcard" id="qcard">
+      <p class="qtag" id="q-tag">Question</p>
+      <h2 class="qtext" id="q-text">…</h2>
+      <ul class="options" id="options" role="list"></ul>
+
+      <div class="feedback" id="feedback" aria-live="polite" hidden>
+        <p class="feedback-title" id="feedback-title"></p>
+        <p class="feedback-body" id="feedback-body"></p>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn--primary" id="btn-next" type="button" hidden>
+          <span id="btn-next-label">Next question</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </article>
+    <p class="keyhint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> to continue.</p>
+  </section>
+
+  <!-- ─────────── RESULT ─────────── -->
+  <section class="screen screen--result" id="screen-result">
+    <div class="result-card">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 140 140" role="img" aria-labelledby="ring-label">
+          <title id="ring-label">Final score</title>
+          <circle class="ring-bg" cx="70" cy="70" r="60" />
+          <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="60" />
+        </svg>
+        <div class="ring-center">
+          <span class="ring-score" id="ring-score">0</span>
+          <span class="ring-total">/ 5</span>
+        </div>
+      </div>
+
+      <div class="result-copy">
+        <p class="eyebrow" id="result-eyebrow">Result</p>
+        <h2 class="result-title" id="result-title">…</h2>
+        <p class="result-body" id="result-body"></p>
+      </div>
+
+      <div class="prize" id="prize" hidden>
+        <div class="prize-head">
+          <span class="prize-badge" aria-hidden="true">★</span>
+          <div>
+            <p class="prize-title">You've won a prize</p>
+            <p class="prize-sub">Show this code at the PlugOff booth to claim it.</p>
+          </div>
+        </div>
+        <div class="code-row">
+          <code id="claim-code">PLG-0000-0</code>
+          <button class="btn btn--ghost btn--sm" id="btn-copy" type="button">Copy</button>
+        </div>
+        <p class="prize-note" id="prize-note">One prize per person — the booth team checks each code once.</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn--primary" id="btn-again" type="button">Play again</button>
+        <button class="btn btn--ghost" id="btn-review" type="button" aria-expanded="false">Review answers</button>
+      </div>
+
+      <div class="review" id="review" hidden></div>
+    </div>
+    <p class="fineprint">Keep the habit, not just the sticker: cables, batteries and dead gadgets go to a licensed e-waste bin — never the general rubbish.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>PlugOff · Campus E-Waste Collection &amp; Tech Swap</p>
+  <p class="footer-sub">SDG 12 — Responsible Consumption &amp; Production</p>
+</footer>
+
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<script src="assets/app.js"></script>
+</body>
+</html>
