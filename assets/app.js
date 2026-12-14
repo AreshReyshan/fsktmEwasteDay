@@ -661,7 +661,7 @@ function startRound() {
 
 $("#btn-start").addEventListener("click", startRound);
 $("#btn-next").addEventListener("click", nextQuestion);
-$("#btn-again").addEventListener("click", () => { showScreen("intro"); });
+$("#btn-again").addEventListener("click", startRound);
 $("#btn-copy").addEventListener("click", copyCode);
 
 $("#btn-review").addEventListener("click", (e) => {

@@ -96,6 +96,8 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 42px;
+  padding: 4px 2px;
   text-decoration: none;
   color: var(--paper);
 }
@@ -411,7 +413,8 @@ body::before {
   line-height: 1.28;
   letter-spacing: -0.02em;
   font-weight: 700;
-  max-width: 34ch;
+  max-width: 30ch;
+  text-wrap: balance;
 }
 
 .options {
